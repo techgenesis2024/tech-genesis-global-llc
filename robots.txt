@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://techgenesisglobal.ryzn.pro/sitemap.xml
