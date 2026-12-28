@@ -48,8 +48,8 @@ const data=DATA[mode],max=Math.max(...data)*1.15,pad=26;
 x.strokeStyle='rgba(148,184,255,.18)';x.lineWidth=1;
 for(let i=0;i<4;i++){const y=pad+i*(H-2*pad)/3;x.beginPath();x.moveTo(pad,y);x.lineTo(W-pad,y);x.stroke()}
 const pts=data.map((v,i)=>[pad+i*(W-2*pad)/(data.length-1),H-pad-(v/max)*(H-2*pad)]);
-const grad=x.createLinearGradient(0,0,W,0);grad.addColorStop(0,'#00e5ff');grad.addColorStop(.55,'#3b82f6');grad.addColorStop(1,'#ec4899');
-const fill=x.createLinearGradient(0,0,0,H);fill.addColorStop(0,'rgba(0,229,255,.32)');fill.addColorStop(1,'transparent');
+const grad='#3b82f6';
+const fill=x.createLinearGradient(0,0,0,H);fill.addColorStop(0,'rgba(59,130,246,.28)');fill.addColorStop(1,'transparent');
 x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.lineTo(W-pad,H-pad);x.lineTo(pad,H-pad);x.closePath();x.fillStyle=fill;x.fill();
 x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.strokeStyle=grad;x.lineWidth=3;x.lineJoin='round';x.stroke();
 pts.forEach(p=>{x.fillStyle='#fff';x.beginPath();x.arc(p[0],p[1],3.4,0,7);x.fill()});}
