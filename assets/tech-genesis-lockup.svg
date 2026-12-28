@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 120" fill="none" role="img" aria-label="Tech Genesis Global LLC — Future Begins Here">
+<defs><linearGradient id="g" x1="12" y1="8" x2="108" y2="112" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0b1220"/><stop offset=".55" stop-color="#123a8f"/><stop offset="1" stop-color="#00b4ff"/></linearGradient></defs>
+<path d="M60 5 107 32v56L60 115 13 88V32L60 5Z" stroke="url(#g)" stroke-width="7" stroke-linejoin="round"/>
+<path d="M36 40h48v11H66v38H54V51H36V40Z" fill="url(#g)"/><path d="M84 74h14" stroke="#00b4ff" stroke-width="7" stroke-linecap="round"/><circle cx="91" cy="60" r="5" fill="#00b4ff"/>
+<text x="128" y="58" font-family="Inter,Arial,sans-serif" font-size="38" font-weight="800" fill="#0b1220">Tech Genesis Global LLC</text>
+<text x="130" y="88" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="#2563eb" letter-spacing="4">FUTURE BEGINS HERE</text></svg>
