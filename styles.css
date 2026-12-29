@@ -198,3 +198,190 @@ footer p{color:var(--mut);font-size:12.5px;line-height:1.55}
 .cert-list b{font-size:13.5px;line-height:1.45;color:var(--tx)}
 .cert-list span{font-size:12px;line-height:1.5;color:var(--mut);font-weight:600}
 @media(max-width:600px){.cert-list{grid-template-columns:1fr}}
+
+/* === 2026-12-30 animated layer (Suman order) ===
+   Tasteful colour on a black-white base: brand navy #0b1220 (logo colour,
+   unchanged) -> blue -> deep cyan gradients, soft blue washes only.
+   Motion: transform/opacity only, ease-out 150-550ms, hover lift, press
+   scale, scroll reveal with stagger, hero drift, live-dot pulse.
+   No libraries, no images, no blur filters: cheap on phone GPUs.
+   prefers-reduced-motion guard at the end turns all of it off. */
+:root{
+ --ink:#0b1220;--accent:#1d4ed8;--accent-deep:#1e40af;--cyan:#0e7490;
+ --grad:linear-gradient(120deg,#0b1220 0%,#1d4ed8 58%,#0e7490 115%);
+ --grad-soft:linear-gradient(120deg,#eff6ff,#ecfeff);
+ --line-blue:#c9dbf8;--shadow-lift:0 14px 34px rgba(29,78,216,.14),0 3px 10px rgba(11,18,32,.06);
+}
+html{scroll-padding-top:78px}
+section[id]{scroll-margin-top:78px}
+body{background:linear-gradient(180deg,#f5f9ff 0,#ffffff 460px);background-repeat:no-repeat}
+::selection{background:var(--accent);color:#fff}
+a,button{-webkit-tap-highlight-color:transparent}
+/* scroll progress: thin brand-gradient bar, width driven by --scroll (JS) */
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:3px;z-index:95;
+ background:var(--grad);transform-origin:0 50%;transform:scaleX(var(--scroll,0));pointer-events:none}
+/* header */
+.top{transition:box-shadow .25s var(--ease),background .25s var(--ease)}
+.top.scrolled{box-shadow:0 6px 24px rgba(11,18,32,.08)}
+.brand img{transition:transform .25s var(--ease)}
+.brand:hover img{transform:scale(1.06)}
+.top nav a{position:relative;transition:color .18s var(--ease)}
+.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;border-radius:2px;
+ background:var(--grad);transform:scaleX(0);transform-origin:0 50%;transition:transform .25s var(--ease)}
+.top nav a:hover,.top nav a:focus-visible{color:var(--accent-deep)}
+.top nav a:hover::after,.top nav a:focus-visible::after{transform:scaleX(1)}
+/* buttons: gradient primary, shine sweep, lift + press */
+.btn{position:relative;overflow:hidden;transition:background .2s var(--ease),border-color .2s var(--ease),
+ color .2s var(--ease),transform .16s var(--ease),box-shadow .2s var(--ease)}
+.btn.pri{background:var(--grad);background-size:170% 100%;background-position:0 50%;border-color:transparent;
+ box-shadow:0 6px 18px rgba(29,78,216,.22)}
+.btn.pri::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-70%;pointer-events:none;
+ background:linear-gradient(105deg,transparent,rgba(255,255,255,.28),transparent);
+ transform:skewX(-18deg);transition:left .55s var(--ease)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent-deep);background:#eff6ff}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline-color:var(--accent)}
+.lnk{color:var(--accent-deep);transition:color .18s var(--ease)}
+.lnk:hover{color:var(--cyan)}
+@media(hover:hover){
+ .btn.pri:hover{background-position:90% 50%;transform:translateY(-2px);box-shadow:0 10px 24px rgba(29,78,216,.30)}
+ .btn.pri:hover::after{left:130%}
+ .btn.ghost:hover{transform:translateY(-2px)}
+}
+.btn:active{transform:scale(.97)}
+/* headings + kickers */
+.kick{color:var(--accent-deep)}
+.kick::before{content:"";display:inline-block;width:22px;height:3px;border-radius:3px;vertical-align:middle;
+ margin-right:9px;background:var(--grad)}
+h1{background:linear-gradient(100deg,#0a0a0a 25%,#1d4ed8 68%,#0e7490 105%);
+ -webkit-background-clip:text;background-clip:text;color:transparent}
+.lead b{color:var(--ink)}
+.steps b{background:var(--grad);box-shadow:0 4px 10px rgba(29,78,216,.25)}
+/* hero: soft drifting colour wash + dot grid (pure CSS, no blur filter) */
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-30px -6vw auto;height:120%;z-index:-1;pointer-events:none;
+ background:
+  radial-gradient(420px 300px at 12% 8%,rgba(37,99,235,.16),transparent 65%),
+  radial-gradient(380px 280px at 88% 0%,rgba(14,116,144,.14),transparent 65%),
+  radial-gradient(300px 240px at 60% 95%,rgba(29,78,216,.08),transparent 65%);
+ animation:drift 16s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;top:6px;right:-8px;width:300px;height:210px;z-index:-1;pointer-events:none;
+ background-image:radial-gradient(rgba(29,78,216,.28) 1.2px,transparent 1.2px);background-size:22px 22px;
+ -webkit-mask-image:radial-gradient(closest-side,#000 30%,transparent);mask-image:radial-gradient(closest-side,#000 30%,transparent);
+ opacity:.55}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(14px,10px,0) scale(1.04)}}
+/* hero entrance (ends visible; no JS needed) */
+.hero-copy>*{animation:rise .6s var(--ease) backwards}
+.hero-copy>*:nth-child(2){animation-delay:.07s}.hero-copy>*:nth-child(3){animation-delay:.14s}
+.hero-copy>*:nth-child(4){animation-delay:.21s}.hero-copy>*:nth-child(5){animation-delay:.28s}
+.hero .panel{animation:rise .7s var(--ease) .18s backwards}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+/* overview panel */
+.panel{position:relative;overflow:hidden;background:linear-gradient(180deg,#ffffff,#f7fbff);
+ border-color:var(--line-blue);box-shadow:var(--shadow-lift)}
+.panel::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--grad)}
+.live{color:#047857}
+.panel-row{transition:transform .2s var(--ease),background .2s var(--ease)}
+.panel-row img{transition:transform .25s var(--ease)}
+.panel-row em{color:var(--accent-deep);background:#eff6ff;border-color:var(--line-blue);flex:none}
+.panel-stats strong{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+ font-variant-numeric:tabular-nums}
+@media(hover:hover){
+ .panel-row:hover{background:#eef4ff;transform:translateX(3px)}
+ .panel-row:hover img{transform:scale(1.07)}
+}
+/* cards / services / steps / timeline / certs: gradient top rule + lift */
+.card,.svc,.step,.t,.cert-list li,.engage div{position:relative;overflow:hidden;
+ transition:transform .24s var(--ease),border-color .24s var(--ease),box-shadow .24s var(--ease),background .24s var(--ease)}
+.card::before,.svc::before,.step::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+ background:var(--grad);transform:scaleX(.32);transform-origin:0 50%;transition:transform .35s var(--ease)}
+.t::before{content:"";position:absolute;top:0;bottom:0;left:0;width:3px;background:var(--grad)}
+.card{background:linear-gradient(180deg,#ffffff,#fbfdff)}
+.tag{color:var(--accent-deep);background:#eff6ff;border-color:var(--line-blue)}
+.feat li::before{color:var(--accent)}
+.first-step{background:var(--grad-soft);border:1px solid #dbeafe}
+.price{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.price span{color:var(--mut);-webkit-text-fill-color:var(--mut)}
+.card-logo{background:var(--grad-soft)}
+.svc .ic{width:42px;height:42px;display:grid;place-items:center;border-radius:11px;margin-bottom:10px;
+ background:var(--grad-soft);border:1px solid #dbeafe;transition:transform .25s var(--ease)}
+.step i{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:14px}
+.engage div{background:var(--grad-soft);border:1px solid #dbeafe}
+@media(hover:hover){
+ .card:hover,.svc:hover,.step:hover,.t:hover,.cert-list li:hover,.engage div:hover{
+  transform:translateY(-4px);border-color:#a9c6f5;box-shadow:var(--shadow-lift)}
+ .card:hover::before,.svc:hover::before,.step:hover::before{transform:scaleX(1)}
+ .svc:hover .ic{transform:scale(1.1) rotate(-4deg)}
+}
+.card:active,.svc:active{transform:scale(.99)}
+/* search + filter chips + industry/skill pills */
+.tools input{transition:border-color .18s var(--ease),box-shadow .18s var(--ease)}
+.tools input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,130,246,.22);outline:none}
+.chip{transition:background .18s var(--ease),color .18s var(--ease),border-color .18s var(--ease),
+ transform .16s var(--ease),box-shadow .18s var(--ease)}
+.chip.active{background:var(--grad);border-color:transparent;box-shadow:0 5px 14px rgba(29,78,216,.25)}
+@media(hover:hover){.chip:hover{border-color:var(--accent);color:var(--accent-deep);transform:translateY(-1px)}
+ .chip.active:hover{color:#fff}}
+.ind span,.chips span{transition:transform .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease)}
+@media(hover:hover){.ind span:hover,.chips span:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--accent-deep)}}
+/* founder: soft wash panel, gradient-ring photo, cert badges */
+.founder{background:linear-gradient(120deg,#f5f9ff,#ffffff 70%);border:1px solid #dbeafe;
+ border-radius:18px;padding:26px;box-shadow:var(--shadow)}
+.f-photo{border:3px solid #ffffff;box-shadow:0 0 0 2px #93c5fd,0 18px 40px rgba(29,78,216,.20);
+ transition:transform .3s var(--ease)}
+@media(hover:hover){.f-photo:hover{transform:scale(1.02)}}
+.cert-list li{padding-right:46px}
+.cert-list li::after{content:"✓";position:absolute;top:12px;right:12px;width:22px;height:22px;border-radius:50%;
+ display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--accent-deep);
+ background:#eff6ff;border:1px solid var(--line-blue)}
+/* FAQ: plus rotates to cross, answer fades in */
+.faq details{transition:border-color .2s var(--ease),background .2s var(--ease)}
+.faq summary{list-style:none;position:relative;padding-right:30px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:2px;top:50%;transform:translateY(-50%);
+ font-size:19px;font-weight:700;color:var(--accent);transition:transform .25s var(--ease)}
+.faq details[open]{border-color:#a9c6f5;background:#fbfdff}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq details[open] p{animation:rise .3s var(--ease)}
+/* finale + footer + bottom nav */
+.finale{background:radial-gradient(480px 260px at 50% -10%,rgba(37,99,235,.14),transparent 65%),
+ linear-gradient(180deg,#f7fbff,#ffffff);border-color:var(--line-blue);box-shadow:var(--shadow-lift)}
+.finale img{animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+footer nav a{transition:color .18s var(--ease)}footer nav a:hover{color:var(--accent-deep)}
+.bottom{box-shadow:0 10px 30px rgba(29,78,216,.16)}
+.bottom button{color:var(--accent-deep)}
+/* modal */
+.modal{background:rgba(11,18,32,.55);backdrop-filter:blur(4px)}
+.sheet{box-shadow:0 -12px 44px rgba(11,18,32,.22)}
+.sheet h3{padding-right:48px}
+.sheet input,.sheet select,.sheet textarea{transition:border-color .18s var(--ease),box-shadow .18s var(--ease)}
+.sheet input:focus,.sheet select:focus,.sheet textarea:focus{border-color:var(--accent);
+ box-shadow:0 0 0 3px rgba(59,130,246,.22);outline:none}
+.close{transition:transform .25s var(--ease),background .18s var(--ease),color .18s var(--ease)}
+.close:hover{transform:rotate(90deg);background:#eff6ff;color:var(--accent-deep)}
+/* scroll reveal: JS adds .rv then .in; animation (not transition) so hover
+   lift stays instant after reveal; --d staggers siblings. Visible w/o JS. */
+.rv{opacity:0;transform:translateY(16px)}
+.rv.in{opacity:1;transform:none;animation:rise .55s var(--ease) backwards;animation-delay:var(--d,0ms)}
+/* audit fixes: no overlap / no squeeze at phone widths */
+.top .enq{flex:none}
+.panel-row>span{min-width:0}
+.bottom a,.bottom button{min-width:0;white-space:nowrap}
+@media(max-width:600px){
+ .hero::before{inset:-16px -10vw auto}
+ .hero::after{width:190px;height:140px;opacity:.4}
+ .founder{padding:20px 18px}
+ .panel-stats{background:#f5f9ff;border:1px solid #e2ecfd;border-radius:12px;padding:12px 6px 10px}
+ .process .step:last-child{grid-column:span 2}
+ .sheet{width:100%}
+}
+@media(max-width:380px){.bottom a,.bottom button{font-size:12px;padding:7px 2px}}
+/* reduced motion: everything still, content fully visible */
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .rv,.hero-copy>*,.hero .panel{opacity:1;transform:none}
+ .btn.pri::after{display:none}
+}
+/* audit fix: timeline long token breaks at the slash, not mid-word, on phones */
+@media(max-width:600px){.t{padding:13px}.t p{font-size:12.5px;overflow-wrap:normal}}
