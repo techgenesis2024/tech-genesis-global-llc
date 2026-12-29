@@ -20,7 +20,7 @@ function summary(){
 }
 ['fBrand','fName','fBiz','fReq'].forEach(id=>$('#'+id).addEventListener('input',summary));
 summary();
-$$('.enq').forEach(b=>b.onclick=()=>{modal.hidden=false;summary()});
+$$('.enq').forEach(b=>b.onclick=()=>{modal.hidden=false;summary();$('#fBrand').focus()});
 $('#mClose').onclick=()=>modal.hidden=true;
 modal.addEventListener('click',e=>{if(e.target===modal)modal.hidden=true});
 addEventListener('keydown',e=>{if(e.key==='Escape')modal.hidden=true});
