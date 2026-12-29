@@ -189,3 +189,12 @@ footer p{color:var(--mut);font-size:12.5px;line-height:1.55}
  *,*::before,*::after{animation:none!important;transition:none!important}
  .rv{opacity:1;transform:none}
 }
+
+/* === 2026-12-30 founder certifications (compact, black-white) === */
+.certs{margin-top:28px}
+.certs .kick{margin-bottom:12px}
+.cert-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;padding:0}
+.cert-list li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+.cert-list b{font-size:13.5px;line-height:1.45;color:var(--tx)}
+.cert-list span{font-size:12px;line-height:1.5;color:var(--mut);font-weight:600}
+@media(max-width:600px){.cert-list{grid-template-columns:1fr}}
