@@ -10,7 +10,7 @@ function renderSvc(){
  $('#none').hidden=list.length>0;
 }
 $('#search').addEventListener('input',renderSvc);
-$$('.chip').forEach(c=>c.onclick=()=>{$$('.chip').forEach(x=>x.classList.remove('active'));c.classList.add('active');filter=c.dataset.f;renderSvc()});
+$$('.chip').forEach(c=>{c.setAttribute('aria-pressed',c.classList.contains('active'));c.onclick=()=>{$$('.chip').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-pressed','false')});c.classList.add('active');c.setAttribute('aria-pressed','true');filter=c.dataset.f;renderSvc()}});
 renderSvc();
 /* enquiry modal — one simple step, sends via LinkedIn */
 const modal=$('#modal');
@@ -20,8 +20,14 @@ function summary(){
 }
 ['fBrand','fName','fBiz','fReq'].forEach(id=>$('#'+id).addEventListener('input',summary));
 summary();
-$$('.enq').forEach(b=>b.onclick=()=>{modal.hidden=false;summary();$('#fBrand').focus()});
-$('#mClose').onclick=()=>modal.hidden=true;
-modal.addEventListener('click',e=>{if(e.target===modal)modal.hidden=true});
-addEventListener('keydown',e=>{if(e.key==='Escape')modal.hidden=true});
+let lastFocus=null;
+function openModal(){lastFocus=document.activeElement;modal.hidden=false;document.body.style.overflow='hidden';summary();$('#fBrand').focus()}
+function closeModal(){modal.hidden=true;document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
+$$('.enq').forEach(b=>b.onclick=openModal);
+$('#mClose').onclick=closeModal;
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeModal()});
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#summary').textContent);$('#copyMsg').textContent='Message copied. Please paste it into LinkedIn.'}catch(e){$('#copyMsg').textContent='Copy failed. Please select the message text manually.'}};
+
+/* subtle scroll reveal (skipped for reduced motion; content visible without JS) */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});$$('.card,.svc,.step,.t,.faq details,.panel').forEach(el=>{el.classList.add('rv');io.observe(el)})}

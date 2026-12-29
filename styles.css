@@ -143,3 +143,49 @@ footer p{color:var(--mut);font-size:12.5px;line-height:1.55}
  .cta .btn{flex:1 1 auto}
  .finale{padding:34px 18px;margin:44px 0 42px}
 }
+
+/* === 2026-12-30 design-skills improve layer ===
+   Apple HIG / Appllama: 44pt-class tap targets, visible contrast, safe areas.
+   Emil / Jakub / Transitions.dev: transform+opacity only, ease-out, 150-250ms,
+   press feedback, reduced-motion guard, no layout shift.
+   MotionSites: subtle reveal only (compact black-white rules win over cinematic).
+   Marketing: CTA hierarchy unchanged, no new claims. */
+:root{--line:#b8b8b8;--ease:cubic-bezier(.23,1,.32,1)}
+.skip{position:absolute;left:-999px;top:0;background:#000;color:#fff;padding:10px 16px;z-index:99;font-weight:700;font-size:13px;border-radius:0 0 8px 0}
+.skip:focus{left:0}
+.top{padding-top:calc(10px + env(safe-area-inset-top))}
+.top nav a{padding:10px 2px}
+.btn{min-height:42px;transition:background .18s var(--ease),border-color .18s var(--ease),transform .12s var(--ease)}
+.btn.sm{min-height:40px;padding:8px 16px}
+.btn:active,.chip:active,.bottom a:active,.bottom button:active{transform:scale(.97)}
+.lnk{padding:8px 0}
+.chip{min-height:38px;transition:background .18s var(--ease),color .18s var(--ease),transform .12s var(--ease)}
+.tools input{min-height:42px}
+.close{width:40px;height:40px}
+.faq summary{padding:4px 0;min-height:32px}
+.card,.svc,.step,.t,.panel-row{transition:transform .22s var(--ease),border-color .22s var(--ease),background .22s var(--ease)}
+@media(hover:hover){
+ .card:hover,.svc:hover,.step:hover,.t:hover{transform:translateY(-2px);border-color:#8a8a8a}
+ .panel-row:hover{transform:translateX(2px)}
+}
+.modal{animation:fadeIn .2s var(--ease)}
+.sheet{animation:sheetUp .26s var(--ease);padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes sheetUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.svc{animation:fadeIn .22s var(--ease)}
+/* scroll reveal — class added by JS only, content visible without JS */
+.rv{opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:600px){
+ .brand{min-width:0}.brand span{overflow:hidden;text-overflow:ellipsis}
+ .sheet input,.sheet select,.sheet textarea,.tools input{font-size:16px;min-height:44px}
+ .bottom{bottom:calc(10px + env(safe-area-inset-bottom))}
+ .bottom a,.bottom button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;flex:1}
+ footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){.panel-row em{display:none}.brand{font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .rv{opacity:1;transform:none}
+}
