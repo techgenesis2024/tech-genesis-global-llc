@@ -8,6 +8,7 @@ function renderSvc(){
  const list=SVC.filter(s=>(filter==='All'||s[2]===filter)&&(s[1]+' '+s[3]).toLowerCase().includes(q));
  $('#grid').innerHTML=list.map((s,i)=>`<article class="svc" style="animation-delay:${Math.min(i,8)*35}ms"><span class="ic">${s[0]}</span><small>${s[2]}</small><h3>${s[1]}</h3><p>${s[3]}</p></article>`).join('');
  $('#none').hidden=list.length>0;
+ const st=$('#svcStatus');if(st)st.textContent=list.length+' of '+SVC.length+' services shown';
 }
 $('#search').addEventListener('input',renderSvc);
 $$('.chip').forEach(c=>{c.setAttribute('aria-pressed',c.classList.contains('active'));c.onclick=()=>{$$('.chip').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-pressed','false')});c.classList.add('active');c.setAttribute('aria-pressed','true');filter=c.dataset.f;renderSvc()}});
@@ -18,16 +19,34 @@ function summary(){
  const b=$('#fBrand').value,n=$('#fName').value.trim(),biz=$('#fBiz').value.trim(),r=$('#fReq').value.trim();
  $('#summary').textContent=`Hello, I would like to enquire about ${b} (Tech Genesis Global LLC).`+(n?`\nName: ${n}`:'')+(biz?`\nBusiness / City: ${biz}`:'')+(r?`\nRequirement: ${r}`:'')+`\nPlease share the next steps.`;
 }
-['fBrand','fName','fBiz','fReq'].forEach(id=>$('#'+id).addEventListener('input',summary));
+['fBrand','fName','fBiz','fReq'].forEach(id=>$('#'+id).addEventListener('input',()=>{summary();const m=$('#copyMsg');m.textContent='';m.className='fine'}));
 summary();
 let lastFocus=null;
-function openModal(){lastFocus=document.activeElement;modal.hidden=false;document.body.style.overflow='hidden';summary();$('#fBrand').focus()}
-function closeModal(){modal.hidden=true;document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
+const bgEls=$$('header,main,footer,.bottom');
+function openModal(){lastFocus=document.activeElement;modal.hidden=false;
+ document.documentElement.classList.add('modal-open');document.body.style.overflow='hidden';
+ bgEls.forEach(el=>{try{el.inert=true}catch(e){}});summary();$('#fBrand').focus()}
+function closeModal(){modal.hidden=true;document.documentElement.classList.remove('modal-open');
+ document.body.style.overflow='';bgEls.forEach(el=>{try{el.inert=false}catch(e){}});
+ if(lastFocus&&document.contains(lastFocus))lastFocus.focus()}
+modal.addEventListener('keydown',e=>{
+ if(e.key!=='Tab')return;
+ const f=$$('#modal button,#modal select,#modal input,#modal textarea,#modal a[href]')
+  .filter(el=>!el.disabled&&el.offsetParent!==null);
+ if(!f.length)return;
+ const first=f[0],last=f[f.length-1];
+ if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+ else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}});
 $$('.enq').forEach(b=>b.onclick=openModal);
 $('#mClose').onclick=closeModal;
 modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeModal()});
-$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#summary').textContent);$('#copyMsg').textContent='Message copied. Please paste it into LinkedIn.'}catch(e){$('#copyMsg').textContent='Copy failed. Please select the message text manually.'}};
+$('#copy').onclick=async()=>{const m=$('#copyMsg');
+ try{await navigator.clipboard.writeText($('#summary').textContent);
+  m.textContent='Message copied. Please paste it into LinkedIn.';m.className='fine ok'}
+ catch(e){m.textContent='Copy failed. Please select the message text manually.';m.className='fine err';
+  const r=document.createRange();r.selectNodeContents($('#summary'));
+  const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}};
 
 /* animated layer: scroll reveal + stagger, stat count-up, progress bar,
    header shadow. All skipped/static under reduced motion; content is
@@ -62,7 +81,12 @@ if(!reduced&&'IntersectionObserver' in window){
    prefers-reduced-motion; no content or behaviour change. */
 (()=>{const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
  if(fine&&!reduced){
-  const spot=$$('.card,.svc,.step,.t,.engage div');
+  const grid=$('#grid');
+  if(grid)grid.addEventListener('pointermove',e=>{const el=e.target.closest('.svc');if(!el)return;
+   const r=el.getBoundingClientRect();
+   el.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+   el.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')},{passive:true});
+  const spot=$$('.card,.step,.t,.engage div');
   spot.forEach(el=>el.addEventListener('pointermove',e=>{
    const r=el.getBoundingClientRect();
    el.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
