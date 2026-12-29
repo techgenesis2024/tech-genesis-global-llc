@@ -16,7 +16,7 @@ renderSvc();
 const modal=$('#modal');
 function summary(){
  const b=$('#fBrand').value,n=$('#fName').value.trim(),biz=$('#fBiz').value.trim(),r=$('#fReq').value.trim();
- $('#summary').textContent=`Hi, I want to enquire about ${b} (Tech Genesis Global LLC).`+(n?`\nName: ${n}`:'')+(biz?`\nBusiness / City: ${biz}`:'')+(r?`\nRequirement: ${r}`:'')+`\nPlease share next steps.`;
+ $('#summary').textContent=`Hello, I would like to enquire about ${b} (Tech Genesis Global LLC).`+(n?`\nName: ${n}`:'')+(biz?`\nBusiness / City: ${biz}`:'')+(r?`\nRequirement: ${r}`:'')+`\nPlease share the next steps.`;
 }
 ['fBrand','fName','fBiz','fReq'].forEach(id=>$('#'+id).addEventListener('input',summary));
 summary();
@@ -24,4 +24,4 @@ $$('.enq').forEach(b=>b.onclick=()=>{modal.hidden=false;summary();$('#fBrand').f
 $('#mClose').onclick=()=>modal.hidden=true;
 modal.addEventListener('click',e=>{if(e.target===modal)modal.hidden=true});
 addEventListener('keydown',e=>{if(e.key==='Escape')modal.hidden=true});
-$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#summary').textContent);$('#copyMsg').textContent='Message copied — paste it on LinkedIn.'}catch(e){$('#copyMsg').textContent='Copy failed — select the message text manually.'}};
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#summary').textContent);$('#copyMsg').textContent='Message copied. Please paste it into LinkedIn.'}catch(e){$('#copyMsg').textContent='Copy failed. Please select the message text manually.'}};
