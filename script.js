@@ -56,3 +56,43 @@ if(!reduced&&'IntersectionObserver' in window){
   if(top)top.classList.toggle('scrolled',scrollY>8)};
  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
  addEventListener('resize',update,{passive:true});update()})();
+
+/* premium layer: pointer spotlight + gentle tilt (fine pointer only),
+   hero parallax var, scrollspy nav highlighting. All motion guarded by
+   prefers-reduced-motion; no content or behaviour change. */
+(()=>{const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+ if(fine&&!reduced){
+  const spot=$$('.card,.svc,.step,.t,.engage div');
+  spot.forEach(el=>el.addEventListener('pointermove',e=>{
+   const r=el.getBoundingClientRect();
+   el.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+   el.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+  },{passive:true}));
+  const tilt=(el,max)=>{if(!el)return;
+   el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),
+    x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    el.classList.add('tilting');
+    el.style.setProperty('--ry',(x*max*2).toFixed(2)+'deg');
+    el.style.setProperty('--rx',(-y*max*2).toFixed(2)+'deg')},{passive:true});
+   el.addEventListener('pointerleave',()=>{el.classList.remove('tilting');
+    el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')})};
+  tilt($('.panel'),2);tilt($('.f-photo'),3);
+  $$('.card').forEach(c=>tilt(c,1.4));
+  /* hero parallax: --sy feeds .deco-hero translateY (rAF-throttled) */
+  let ticking=false;const par=()=>{ticking=false;
+   document.documentElement.style.setProperty('--sy',Math.min(scrollY,900)+'px')};
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(par)}},{passive:true});par();
+ }
+ /* scrollspy: highlight current section in top + bottom nav */
+ if('IntersectionObserver' in window){
+  const links=$$('.top nav a,.bottom a');
+  const spy=new IntersectionObserver(es=>es.forEach(e=>{
+   if(!e.isIntersecting)return;const id='#'+e.target.id;
+   links.forEach(a=>{const on=a.getAttribute('href')===id;
+    a.classList.toggle('active',on);
+    if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+  }),{rootMargin:'-38% 0px -55% 0px'});
+  ['home','brands','services','pricing','founder','faq'].forEach(id=>{
+   const s=document.getElementById(id);if(s)spy.observe(s)});
+ }
+})();
