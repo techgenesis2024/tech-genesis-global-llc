@@ -6,7 +6,7 @@ let filter='All';
 function renderSvc(){
  const q=($('#search').value||'').toLowerCase();
  const list=SVC.filter(s=>(filter==='All'||s[2]===filter)&&(s[1]+' '+s[3]).toLowerCase().includes(q));
- $('#grid').innerHTML=list.map((s,i)=>`<article class="svc" style="animation-delay:${Math.min(i,8)*35}ms"><span class="ic">${s[0]}</span><small>${s[2]}</small><h3>${s[1]}</h3><p>${s[3]}</p></article>`).join('');
+ $('#grid').innerHTML=list.map((s,i)=>`<article class="svc" style="animation-delay:${Math.min(i,8)*30}ms"><div class="svc-top"><span class="ic" aria-hidden="true">${s[0]}</span><small>${s[2]}</small></div><h3>${s[1]}</h3><p>${s[3]}</p></article>`).join('');
  $('#none').hidden=list.length>0;
  const st=$('#svcStatus');if(st)st.textContent=list.length+' of '+SVC.length+' services shown';
 }
@@ -53,19 +53,12 @@ $('#copy').onclick=async()=>{const m=$('#copyMsg');
    fully visible without JS. Transform/opacity only, rAF-throttled. */
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!reduced&&'IntersectionObserver' in window){
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -4% 0px'});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.04,rootMargin:'0px 0px -2% 0px'});
  $$('.section>.kick,.section>h2,.section>.sub,.card,.svc,.step,.t,.cert-list li,.engage div,.faq details,.founder,.finale,.ind span,.tools')
   .forEach(el=>{const sib=el.parentElement?[...el.parentElement.children].indexOf(el):0;
-   el.style.setProperty('--d',(Math.min(sib,5)*60)+'ms');el.classList.add('rv');io.observe(el)});
- /* count-up panel stats once, ending on the exact printed number */
- const stats=$$('.panel-stats strong');
- if(stats.length){const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.disconnect();
-   stats.forEach(el=>{const m=el.textContent.trim().match(/^(\d+)(.*)$/);if(!m)return;
-    const end=+m[1],suf=m[2],t0=performance.now(),dur=900;
-    const tick=t=>{const k=Math.min((t-t0)/dur,1),ease=1-Math.pow(1-k,3);
-     el.textContent=Math.round(end*ease)+suf;if(k<1)requestAnimationFrame(tick)};
-    requestAnimationFrame(tick)})}),{threshold:.4});
-  cio.observe(stats[0])}
+   el.style.setProperty('--d',(Math.min(sib,5)*45)+'ms');el.classList.add('rv');io.observe(el)});
+ /* panel stats stay exact (no count-up) */
+ setTimeout(()=>$$('.rv:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in')}),1800);
 }
 /* progress bar + header shadow (user-driven, rAF-throttled) */
 (()=>{const top=$('.top');let ticking=false;
@@ -86,26 +79,43 @@ if(!reduced&&'IntersectionObserver' in window){
    const r=el.getBoundingClientRect();
    el.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
    el.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')},{passive:true});
-  const spot=$$('.card,.step,.t,.engage div');
+  const spot=$$('.card,.step,.t,.engage div,.cert-list li,.faq details');
   spot.forEach(el=>el.addEventListener('pointermove',e=>{
    const r=el.getBoundingClientRect();
    el.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
    el.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
   },{passive:true}));
+  /* smoothed tilt: lerp toward the pointer target each frame, settle
+     back to flat on leave (transform vars only, fine pointer only) */
   const tilt=(el,max)=>{if(!el)return;
-   el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),
-    x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-    el.classList.add('tilting');
-    el.style.setProperty('--ry',(x*max*2).toFixed(2)+'deg');
-    el.style.setProperty('--rx',(-y*max*2).toFixed(2)+'deg')},{passive:true});
-   el.addEventListener('pointerleave',()=>{el.classList.remove('tilting');
-    el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')})};
+   let tx=0,ty=0,cx=0,cy=0,raf=0,inside=false;
+   const loop=()=>{cx+=(tx-cx)*.16;cy+=(ty-cy)*.16;
+    el.style.setProperty('--ry',(cx*max*2).toFixed(2)+'deg');
+    el.style.setProperty('--rx',(-cy*max*2).toFixed(2)+'deg');
+    if(inside||Math.abs(tx-cx)>.001||Math.abs(ty-cy)>.001)raf=requestAnimationFrame(loop);
+    else{raf=0;el.classList.remove('tilting')}};
+   el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();
+    inside=true;el.classList.add('tilting');
+    tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5;
+    if(!raf)raf=requestAnimationFrame(loop)},{passive:true});
+   el.addEventListener('pointerleave',()=>{inside=false;tx=0;ty=0;
+    if(!raf)raf=requestAnimationFrame(loop)})};
   tilt($('.panel'),2);tilt($('.f-photo'),3);
   $$('.card').forEach(c=>tilt(c,1.4));
   /* hero parallax: --sy feeds .deco-hero translateY (rAF-throttled) */
   let ticking=false;const par=()=>{ticking=false;
    document.documentElement.style.setProperty('--sy',Math.min(scrollY,900)+'px')};
   addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(par)}},{passive:true});par();
+  /* hero pointer parallax: --px/--py (-.5..5) drift the orbit art a
+     few px against the copy; rAF-throttled, resets on leave */
+  const hero=$('.hero');
+  if(hero){let tick=false;
+   hero.addEventListener('pointermove',e=>{if(tick)return;tick=true;
+    requestAnimationFrame(()=>{tick=false;const r=hero.getBoundingClientRect();
+     hero.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(3));
+     hero.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(3))})},{passive:true});
+   hero.addEventListener('pointerleave',()=>{
+    hero.style.setProperty('--px',0);hero.style.setProperty('--py',0)})}
  }
  /* scrollspy: highlight current section in top + bottom nav */
  if('IntersectionObserver' in window){

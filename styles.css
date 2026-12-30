@@ -655,3 +655,267 @@ html.modal-open,html.modal-open body{overflow:hidden}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 img{height:auto}
 button,a{touch-action:manipulation}
+
+/* === 2026-12-30 top-notch polish (final layer) ===
+   Alignment / text / mobile / contrast / animation / graphics only.
+   Logo, founder photo, 8 certifications and all pricing unchanged.
+   ZenovaHR naming and English-only copy unchanged. */
+/* contrast: darker secondary text everywhere, no faint grey */
+:root{--mut:#243044;--line:#aebdd2}
+.lead,.sub,.card p,.feat,.svc p,.step p,.t p,.faq p,.finale p,footer p,.fine,.sheet-sub{color:var(--mut)}
+.panel-row small,.panel-stats span,.cert-list span,.price span{color:#334155}
+.steps{color:#1e293b}.live{color:#065f46;font-weight:800}
+input::placeholder,textarea::placeholder{color:#475569;opacity:1}
+.chip{color:#1e293b}.ind span,.chips span{color:#1e293b}
+.bottom a{color:#1e293b}
+/* text: clean breaks, never mid-word */
+h1,h2,h3,.brand span,.panel-row b,.cert-list b{overflow-wrap:normal;hyphens:none}
+p,li{text-wrap:pretty}
+.kick-hero span{white-space:nowrap}
+/* graphics: fade hero wash edges (no hard rectangle), calmer deco */
+.hero::before{-webkit-mask-image:radial-gradient(120% 105% at 50% 38%,#000 55%,transparent 98%);
+ mask-image:radial-gradient(120% 105% at 50% 38%,#000 55%,transparent 98%)}
+.deco-hero{opacity:.62}.card-art{opacity:.78}
+/* alignment: equal-height cards, bottom-aligned actions */
+.cards3,.svc-grid,.process,.timeline,.cert-list{align-items:stretch}
+.card,.svc,.step,.t,.cert-list li{height:100%}
+.svc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.svc-top .ic{margin-bottom:0;flex:none}
+.svc-top small{text-align:right;color:#1e40af}
+.price{line-height:1.15;min-height:38px;display:flex;align-items:baseline;gap:2px;flex-wrap:wrap}
+.panel-stats span{display:block;line-height:1.35}
+.founder .cta .btn{min-height:44px}
+.faq summary{gap:12px}
+/* animation: quicker, softer; content never sits faded */
+.hero-copy>*{animation-duration:.5s}
+.hero-copy>*:nth-child(2){animation-delay:.05s}.hero-copy>*:nth-child(3){animation-delay:.1s}
+.hero-copy>*:nth-child(4){animation-delay:.15s}.hero-copy>*:nth-child(5){animation-delay:.2s}
+.hero .panel{animation-duration:.55s;animation-delay:.12s}
+.rv.in{animation-duration:.45s}
+h1{animation-duration:12s}
+/* tablet */
+@media(max-width:900px){
+ .hero{gap:30px}
+ .founder{grid-template-columns:200px 1fr;gap:26px}
+ .f-photo{width:200px;height:200px}
+ .deco-hero{opacity:.42}
+}
+@media(max-width:700px){
+ .founder{grid-template-columns:1fr}
+ .f-photo{width:190px;height:190px;margin:0 auto}
+}
+/* mobile: compact, aligned, readable at 390 and 320 */
+@media(max-width:600px){
+ main{padding:0 16px}
+ .top{padding:8px 14px;gap:10px}
+ .brand{font-size:13px;gap:8px;min-width:0}
+ .brand img{width:32px;flex:none}
+ .brand span{white-space:normal;line-height:1.25}
+ .top .enq{min-height:42px;padding:8px 15px;font-size:13px}
+ .hero{padding:30px 0 30px;gap:24px}
+ .kick{font-size:11px;letter-spacing:.1em;line-height:1.55}
+ .kick-hero .kick-sep{display:none}
+ .kick-hero span{display:block}
+ .kick-hero span:last-child{padding-left:31px}
+ h1{font-size:clamp(31px,8.6vw,36px);line-height:1.12}
+ h2{font-size:clamp(23px,6.6vw,27px);line-height:1.2}
+ .lead{font-size:14.5px;line-height:1.62;margin-bottom:18px}
+ .hero .cta{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+ .hero .cta .btn{min-height:46px;padding:9px 8px;font-size:13px;line-height:1.25}
+ .steps{gap:8px;margin-top:16px;font-size:13px}
+ .panel{padding:16px 14px}
+ .panel-row{padding:11px 2px;gap:10px}
+ .panel-row b{font-size:13.5px}
+ .panel-row small{font-size:12px}
+ .panel-row em{font-size:11px;padding:4px 8px}
+ .panel-stats{grid-template-columns:repeat(4,1fr);gap:4px;padding:12px 2px 8px}
+ .panel-stats strong{font-size:19px}
+ .panel-stats span{font-size:10.5px}
+ .section{padding:36px 0 4px}
+ .card{padding:18px 16px}
+ .card-art{width:46px;height:46px;top:14px;right:14px;opacity:.65}
+ .card-logo,.logo-square-lg{width:64px;height:64px}
+ .logo-square-lg{border-radius:14px}
+ .feat{font-size:13.5px}
+ .tools{padding:10px}
+ .filters{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+ .chip{padding:7px 4px;font-size:12px;min-height:44px}
+ .svc{padding:15px 16px}
+ .ind span,.chips span{font-size:12px;padding:6px 11px}
+ .process{gap:10px}.step{padding:14px}
+ .timeline{gap:10px}.t{padding:14px}
+ .founder{padding:20px 16px;gap:18px}
+ .founder .cta{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+ .founder .cta .btn{padding:9px 8px;font-size:13px}
+ .cert-list li{padding:12px 44px 12px 14px}
+ .faq details{padding:12px 14px}
+ .finale{padding:32px 18px;margin:40px 0 38px}
+ .bottom{left:8px;right:8px;padding:5px}
+ .bottom a,.bottom button{font-size:12px;min-height:44px}
+ .sheet{max-height:94dvh}
+ footer{gap:6px}
+}
+@media(max-width:380px){
+ .brand{font-size:12.5px}
+ .panel-row em{display:inline-block;font-size:10.5px;padding:3px 7px}
+ .panel-row img,.panel-row .logo-square-sm{width:42px;height:42px;flex-basis:42px}
+ .panel-stats span{font-size:10px}
+ .hero .cta .btn,.founder .cta .btn{font-size:12.5px}
+ .chip{font-size:11.5px;padding:7px 2px}
+ .bottom a,.bottom button{font-size:11.5px;padding:7px 1px}
+ .bottom button{padding:7px 8px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .rv,.hero-copy>*,.hero .panel{opacity:1!important;transform:none!important}
+ .deco-hero{transform:none}
+}
+/* top-notch final tweaks: softer wash edge, one-line stat labels, gentler entrance */
+.hero::before{-webkit-mask-image:radial-gradient(115% 100% at 50% 40%,#000 32%,transparent 76%);
+ mask-image:radial-gradient(115% 100% at 50% 40%,#000 32%,transparent 76%)}
+.panel-stats span{white-space:nowrap;font-size:11px}
+@keyframes rise{from{opacity:.35;transform:translateY(10px)}to{opacity:1;transform:none}}
+.rv{opacity:.0}
+@media(max-width:600px){.panel-stats span{font-size:10px}}
+/* price was being shrunk by .card p specificity; timeline long token wrap */
+.card p.price{font-size:30px;font-weight:800;line-height:1.15;letter-spacing:-.03em;margin:4px 0 8px}
+.card p.price span{font-size:13px;font-weight:600}
+.t p,.step p,.svc p{overflow-wrap:break-word}
+@media(max-width:600px){.card p.price{font-size:28px}}
+
+/* === 2026-12-30 texture + lightweight 3D layer ===
+   Proper texture (fine SVG grain, dot grid, blueprint lines, diagonal
+   hairlines, crosshatch) + tasteful CSS 3D depth (perspective,
+   translateZ pop on motifs/icons/badges, founder-photo layered frame,
+   finale logo sway, modal sheet tilt-in, tactile button depth) on the
+   existing navy -> blue -> cyan system. Logo/logo colours, founder
+   photo, 8 certifications, pricing and all visible text unchanged.
+   No libraries, no image assets: one inline grain data-URI reused.
+   Motion is transform/opacity only; pointer tilt/parallax stay
+   fine-pointer only in script.js; reduced-motion guard at the end. */
+:root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E")}
+/* page grain over the soft top wash */
+body{background-image:var(--grain),linear-gradient(180deg,#f5f9ff 0,#ffffff 460px);
+ background-repeat:repeat,no-repeat;background-size:140px 140px,auto}
+/* glass bars + footer get the same grain so they sit in the page */
+.top{background-image:var(--grain)}
+.bottom{background-image:var(--grain)}
+footer{background-image:var(--grain),linear-gradient(180deg,#fbfdff,#ffffff)}
+/* section textures, masked to fade at the edges, never over text */
+#brands,#services,#pricing,#faq{position:relative;z-index:0}
+#brands::before,#services::before,#pricing::before,#faq::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+#brands::before{background-image:radial-gradient(rgba(29,78,216,.20) 1.2px,transparent 1.3px);
+ background-size:22px 22px;opacity:.5;
+ -webkit-mask-image:radial-gradient(560px 300px at 96% 0%,#000 0%,transparent 70%);
+ mask-image:radial-gradient(560px 300px at 96% 0%,#000 0%,transparent 70%)}
+#services::before{background-image:
+  linear-gradient(rgba(29,78,216,.07) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(29,78,216,.07) 1px,transparent 1px);
+ background-size:28px 28px;
+ -webkit-mask-image:radial-gradient(720px 420px at 50% 0%,#000 0%,transparent 78%);
+ mask-image:radial-gradient(720px 420px at 50% 0%,#000 0%,transparent 78%)}
+#pricing::before{background-image:repeating-linear-gradient(135deg,rgba(14,116,144,.08) 0 1px,transparent 1px 14px);
+ -webkit-mask-image:radial-gradient(640px 340px at 4% 0%,#000 0%,transparent 72%);
+ mask-image:radial-gradient(640px 340px at 4% 0%,#000 0%,transparent 72%)}
+#faq::before{background-image:radial-gradient(rgba(14,116,144,.20) 1.2px,transparent 1.3px);
+ background-size:22px 22px;opacity:.45;
+ -webkit-mask-image:radial-gradient(480px 320px at 100% 30%,#000 0%,transparent 72%);
+ mask-image:radial-gradient(480px 320px at 100% 30%,#000 0%,transparent 72%)}
+/* surfaced panels/cards: grain + existing wash, inset top light */
+.panel{background-image:var(--grain),linear-gradient(180deg,#ffffff,#f7fbff);
+ box-shadow:inset 0 1px 0 #ffffff,var(--shadow-lift)}
+.card,.svc,.step,.t,.cert-list li,.faq details{
+ background-image:var(--grain),linear-gradient(180deg,#ffffff,#fbfdff);
+ box-shadow:inset 0 1px 0 #ffffff,var(--shadow)}
+.engage div{background-image:var(--grain),var(--grad-soft)}
+.tools{background-image:var(--grain),linear-gradient(120deg,#f5f9ff,#ffffff 72%)}
+.founder{background-image:
+  repeating-linear-gradient(45deg,rgba(29,78,216,.035) 0 1px,transparent 1px 12px),
+  repeating-linear-gradient(-45deg,rgba(14,116,144,.035) 0 1px,transparent 1px 12px),
+  linear-gradient(120deg,#f5f9ff,#ffffff 70%)}
+.finale{background-image:
+  radial-gradient(rgba(29,78,216,.14) 1.2px,transparent 1.3px),
+  radial-gradient(480px 260px at 50% -10%,rgba(37,99,235,.14),transparent 65%),
+  linear-gradient(180deg,#f7fbff,#ffffff);
+ background-size:24px 24px,auto,auto}
+.sheet{background-image:var(--grain),linear-gradient(180deg,#ffffff,#fbfdff)}
+.sheet pre{background-image:var(--grain),var(--grad-soft)}
+.first-step{background-image:var(--grain),var(--grad-soft)}
+/* spotlight keeps the texture underneath (hover, fine pointer via JS vars) */
+@media(hover:hover){
+ .card:hover,.svc:hover,.step:hover,.cert-list li:hover,.faq details:hover{
+  background-image:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(59,130,246,.11),transparent 65%),
+   var(--grain),linear-gradient(180deg,#ffffff,#fbfdff)}
+ .t:hover,.engage div:hover{
+  background-image:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(59,130,246,.11),transparent 65%),
+   var(--grain),var(--grad-soft)}
+}
+/* tactile depth: buttons, chips, inputs, stat tray */
+.btn.pri{box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -2px 0 rgba(11,18,32,.22),0 6px 18px rgba(29,78,216,.22)}
+.btn.ghost{box-shadow:inset 0 1px 0 #ffffff,0 2px 8px rgba(11,18,32,.05)}
+@media(hover:hover){.btn.pri:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -2px 0 rgba(11,18,32,.22),0 10px 24px rgba(29,78,216,.30)}}
+.btn:active{transform:translateY(1px) scale(.97)}
+.chip.active{box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 5px 14px rgba(29,78,216,.25)}
+.tools input,.sheet input,.sheet select,.sheet textarea{box-shadow:inset 0 2px 5px rgba(11,18,32,.05)}
+.panel-stats{background-image:var(--grain),linear-gradient(180deg,#f5f9ff,#eef6ff);
+ border:1px solid #e2ecfd;border-radius:12px;padding:12px 6px 10px;margin-top:10px;
+ box-shadow:inset 0 1px 0 #ffffff,inset 0 2px 8px rgba(29,78,216,.06)}
+.panel .fine{margin-top:8px}
+.tag,.panel-row em,.t b{box-shadow:inset 0 1px 0 #ffffff,0 2px 6px rgba(29,78,216,.08)}
+/* 3D depth: hero perspective, pointer parallax on the orbit art */
+.hero{perspective:1300px}
+.deco-hero{transform:translate3d(calc(var(--px,0)*14px),calc(var(--sy,0px)*-.05 + var(--py,0)*8px),0)}
+.card,.svc,.step{perspective:760px}
+.card.tilting{transition:transform .06s linear,border-color .24s var(--ease),box-shadow .24s var(--ease)}
+.card-art{transform:translateZ(0)}
+@media(hover:hover){
+ .card:hover .card-art{transform:translateZ(26px) rotate(-4deg) scale(1.08)}
+ .card:hover .card-logo,.card:hover .logo-square-lg{transform:translateZ(18px) translateY(-2px) rotate(-2deg)}
+ .svc:hover .ic{transform:translateZ(16px) rotateY(-14deg) rotateX(8deg) scale(1.08)}
+ .step:hover i{transform:translateZ(18px) rotateY(-12deg) scale(1.06)}
+ .cert-list li:hover::after{transform:rotate(-8deg) scale(1.12)}
+}
+.step i{transition:transform .3s var(--ease)}
+.cert-list li::after{transition:transform .25s var(--ease),background .2s var(--ease),color .2s var(--ease)}
+/* founder photo: layered offset frame, deeper while tilting */
+.f-photo{box-shadow:0 0 0 2px #93c5fd,12px 12px 0 rgba(59,130,246,.14),0 18px 40px rgba(29,78,216,.20);
+ transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.f-photo.tilting{box-shadow:0 0 0 2px #93c5fd,16px 18px 0 rgba(59,130,246,.16),0 26px 52px rgba(29,78,216,.26)}
+/* finale logo: slow 3D sway instead of flat float */
+.finale{perspective:900px}
+.finale img{animation:float3d 6s ease-in-out infinite;transform-style:preserve-3d}
+@keyframes float3d{0%,100%{transform:translateY(0) rotateY(-9deg)}50%{transform:translateY(-6px) rotateY(9deg)}}
+/* process: a pulse dot travels the dashed connector (desktop) */
+@media(min-width:901px){
+ .process::after{content:"";position:absolute;top:37px;left:9%;width:9px;height:9px;border-radius:50%;
+  background:var(--grad);box-shadow:0 0 0 4px rgba(59,130,246,.16);z-index:0;pointer-events:none;
+  animation:travel 7s ease-in-out infinite alternate}
+ @keyframes travel{from{transform:translateX(0)}to{transform:translateX(min(820px,72vw))}}
+}
+/* modal sheet tilts in from the bottom edge (focus trap unchanged) */
+.sheet{transform-origin:50% 100%;animation:sheet3d .32s var(--ease)}
+@keyframes sheet3d{from{opacity:0;transform:perspective(900px) rotateX(5deg) translateY(18px)}to{opacity:1;transform:none}}
+/* scroll-driven deco drift where supported; static elsewhere */
+@supports(animation-timeline:view()){
+ .deco-founder{animation:arcTurn linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+ @keyframes arcTurn{from{transform:rotate(-6deg) scale(.96)}to{transform:rotate(6deg) scale(1.04)}}
+ .finale>.deco-finale{animation:ringTurn linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+ @keyframes ringTurn{from{transform:translate(-50%,-50%) rotate(-5deg) scale(.97)}to{transform:translate(-50%,-50%) rotate(5deg) scale(1.03)}}
+}
+/* phone: calmer texture, smaller photo frame offset, no overflow */
+@media(max-width:600px){
+ #brands::before,#faq::before{opacity:.32}
+ #services::before{background-size:24px 24px}
+ .f-photo{box-shadow:0 0 0 2px #93c5fd,8px 8px 0 rgba(59,130,216,.14),0 14px 32px rgba(29,78,216,.18)}
+ .panel-stats{padding:12px 2px 8px}
+}
+/* reduced motion: texture stays, every new motion stops */
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .deco-hero,.finale img,.sheet{transform:none!important}
+ .rv,.hero-copy>*,.hero .panel{opacity:1!important;transform:none!important}
+}
+/* tap targets: every interactive element at least 44px tall */
+.btn,.btn.sm,.chip{min-height:44px}
+.skip{min-height:44px;display:inline-flex;align-items:center}
