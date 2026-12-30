@@ -650,3 +650,8 @@ html.modal-open,html.modal-open body{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* --- skills upgrade 2026-12-30 (emil/jakub/apple): mobile-native + CLS guards, no visual redesign --- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img{height:auto}
+button,a{touch-action:manipulation}
